@@ -144,6 +144,18 @@ export const EQUIPMENT_ITEMS: EquipmentItem[] = [
       '쑥과 박하 구역 둘레를 35cm 깊이로 파고 방근 시트를 수직으로 둘러 묻습니다. 빗물 저금통은 온실 지붕 홈통에 연결해 노지 관수용으로 쓰세요.',
     priority: '필수',
   },
+  {
+    id: 'eq_hydroponics',
+    category: 'greenhouse_garden',
+    name: '온실용 DWC 수경재배 랙 세트 (36포트 기준 + 에어펌프·pH/EC 측정기·유기 액비)',
+    purpose: '박하·바질·레몬밤·배초향 등 습윤 선호 아로마 허브의 사계절 무토양·청정 수확',
+    budgetRange: '40만 ~ 70만 원',
+    budgetMidManwon: 50,
+    whereToBuy: '국내 수경재배 전문몰(파밍보이·그린팜·스마트스토어), 아마존/알리(pH·EC 펜형 미터), 유기농 자재몰(해조 액비)',
+    howToUse:
+      '양액 탱크는 반드시 차광(빛 차단)해 녹조를 막고, 에어스톤으로 24시간 산소를 공급합니다. 천연 유기 액비(바이오포닉스) 사용 시 DWC 또는 코코피트 배지경이 막힘 없이 가장 안정적입니다.',
+    priority: '권장',
+  },
 ];
 
 export type CropPhase = 'none' | 'sow' | 'grow' | 'harvest' | 'winter';

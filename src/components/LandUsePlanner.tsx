@@ -353,25 +353,25 @@ export const LandUsePlanner: React.FC = () => {
                   사계절 연속 수확 메인 구역
                 </text>
 
-                {/* South-Center: Geranium & Lemongrass */}
-                <rect x="296" y="198" width="184" height="156" rx="10" fill="#fdf2e4" stroke="#c28024" strokeWidth="2" />
-                <text x="388" y="224" textAnchor="middle" fontSize="12" fontWeight="700" fill="#7c4d0f">
-                  🌺 남중측 향기·섬유 존
+                {/* South-Center: Hydroponics Rack + Geranium & Lemongrass */}
+                <rect x="296" y="198" width="184" height="156" rx="10" fill="#e5f1fa" stroke="#2c6b9c" strokeWidth="2" />
+                <text x="388" y="222" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1d4d73">
+                  💧 남중측 수경재배 &amp; 습윤 존
                 </text>
-                <text x="388" y="246" textAnchor="middle" fontSize="11" fill="#8f5d1a">
-                  로즈 제라늄 · 레몬그라스
+                <text x="388" y="242" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#2c6b9c">
+                  DWC 수경 랙 · 코코피트 배지경
                 </text>
-                <text x="388" y="268" textAnchor="middle" fontSize="10" fill="#7a5a2b">
-                  • 물 요구량 중간 (건조존과 분리)
+                <text x="388" y="264" textAnchor="middle" fontSize="10" fill="#3a5e7a">
+                  • 수경: 박하·바질·레몬밤·배초향
                 </text>
-                <text x="388" y="286" textAnchor="middle" fontSize="10" fill="#7a5a2b">
-                  • 제라늄: 온실 해충 기피 방패
+                <text x="388" y="282" textAnchor="middle" fontSize="10" fill="#3a5e7a">
+                  • 배지경: 레몬그라스·제라늄
                 </text>
-                <text x="388" y="304" textAnchor="middle" fontSize="10" fill="#7a5a2b">
-                  • 레몬그라스: 수제종이 긴 섬유
+                <text x="388" y="300" textAnchor="middle" fontSize="10" fill="#3a5e7a">
+                  • 천연 유기액비(바이오포닉스) 순환
                 </text>
-                <text x="388" y="334" textAnchor="middle" fontSize="10" fontWeight="700" fill="#a86a19">
-                  봄~가을 폭풍 성장 · 겨울 월동
+                <text x="388" y="334" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1d4d73">
+                  사계절 깨끗한 잎 연중 수확
                 </text>
 
                 {/* South-East Corner: Eucalyptus Isolated Pot */}

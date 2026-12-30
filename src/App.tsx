@@ -3,6 +3,7 @@ import {
   Calculator,
   CalendarDays,
   Compass,
+  Droplets,
   Palette,
   ShieldAlert,
   Sprout,
@@ -13,6 +14,7 @@ import { ArtMaterialsLab } from './components/ArtMaterialsLab';
 import { BudgetPlanner } from './components/BudgetPlanner';
 import { CropCalendar } from './components/CropCalendar';
 import { EquipmentGuide } from './components/EquipmentGuide';
+import { HydroponicsLab } from './components/HydroponicsLab';
 import { LandUsePlanner } from './components/LandUsePlanner';
 import { LandscapePlanner } from './components/LandscapePlanner';
 import { LegalChecker } from './components/LegalChecker';
@@ -20,6 +22,7 @@ import { LegalChecker } from './components/LegalChecker';
 type TabId =
   | 'landuse'
   | 'landscape'
+  | 'hydroponics'
   | 'calendar'
   | 'equipment'
   | 'art'
@@ -69,6 +72,14 @@ export const App: React.FC = () => {
             </button>
             <button
               type="button"
+              className={`nav-tab ${activeTab === 'hydroponics' ? 'active' : ''}`}
+              onClick={() => setActiveTab('hydroponics')}
+            >
+              <Droplets size={16} />
+              수경재배 랩
+            </button>
+            <button
+              type="button"
               className={`nav-tab ${activeTab === 'calendar' ? 'active' : ''}`}
               onClick={() => setActiveTab('calendar')}
             >
@@ -114,6 +125,7 @@ export const App: React.FC = () => {
       <main className="main-content">
         {activeTab === 'landuse' && <LandUsePlanner />}
         {activeTab === 'landscape' && <LandscapePlanner />}
+        {activeTab === 'hydroponics' && <HydroponicsLab />}
         {activeTab === 'calendar' && <CropCalendar />}
         {activeTab === 'equipment' && <EquipmentGuide />}
         {activeTab === 'art' && <ArtMaterialsLab />}
