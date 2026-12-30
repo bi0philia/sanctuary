@@ -17,11 +17,14 @@ export const LandUsePlanner: React.FC = () => {
 
   const selectedZone = SITE_ZONES[selectedZoneId] ?? SITE_ZONES.shelter;
   const landSqm = Math.round(landPyeong * 3.3058);
-  const greenhousePyeong = Math.min(35, Math.max(15, Math.round(landPyeong * 0.11)));
+  const isCompact = landPyeong <= 110;
+  const greenhousePyeong = isCompact
+    ? Math.max(10, Math.round(landPyeong * 0.14))
+    : Math.min(35, Math.max(15, Math.round(landPyeong * 0.11)));
   const shelterPyeong = 10;
   const openFieldPyeong = Math.max(
-    40,
-    landPyeong - shelterPyeong - greenhousePyeong - Math.round(landPyeong * 0.22)
+    15,
+    landPyeong - shelterPyeong - greenhousePyeong - Math.round(landPyeong * (isCompact ? 0.28 : 0.22))
   );
 
   return (
@@ -53,7 +56,7 @@ export const LandUsePlanner: React.FC = () => {
             </div>
             <input
               type="range"
-              min={120}
+              min={60}
               max={500}
               step={10}
               value={landPyeong}
@@ -63,7 +66,7 @@ export const LandUsePlanner: React.FC = () => {
           </div>
 
           <div className="chip-row">
-            {[150, 200, 250, 300, 400].map((p) => (
+            {[60, 80, 100, 150, 200, 300].map((p) => (
               <button
                 key={p}
                 type="button"
@@ -133,10 +136,21 @@ export const LandUsePlanner: React.FC = () => {
           <div className="kpi-box" style={{ padding: 10 }}>
             <div className="kpi-label">노지 재배·방풍림·순환 정원</div>
             <div style={{ fontWeight: 700, color: 'var(--moss)' }}>
-              약 {openFieldPyeong}평+ (타감 격리 배치)
+              약 {openFieldPyeong}평+ ({isCompact ? '컴팩트 집약 배치' : '타감 격리 배치'})
             </div>
           </div>
         </div>
+
+        {isCompact && (
+          <div className="alert alert-warn" style={{ marginTop: 12, marginBottom: 0 }}>
+            <div>
+              <strong>📦 {landPyeong}평 소형 토지 컴팩트 전략 자동 적용:</strong> 110평 이하에서는 큰 교목(적송·편백)이 그늘과 타감작용으로 밭을 잡아먹으므로{' '}
+              <strong>① 교목 방풍림 대신 좁은 측백 생울타리 + 온실 북측 배치로 바람막이 겸용</strong>,{' '}
+              <strong>② 온실 {greenhousePyeong}평 내부에 수직 DWC 수경재배 랙 비중 확대</strong>,{' '}
+              <strong>③ 쑥·박하는 대형 독립 화분/소형 방근 베드로 집약</strong>하는 구성이 최적입니다.
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="grid-2-wide">
@@ -442,10 +456,14 @@ export const LandUsePlanner: React.FC = () => {
                     strokeWidth={selectedZoneId === 'windbreak' ? 3 : 1.5}
                   />
                   <text x="340" y="68" textAnchor="middle" fontWeight="700" fontSize="13" fill="#1e3629">
-                    🌲 북서측 방풍림 &amp; 강한 타감 수목 경계 (적송 · 측백 · 편백)
+                    {isCompact
+                      ? '🌿 북서측 컴팩트 경계 (좁은 측백 생울타리 · 교목 방풍림 생략)'
+                      : '🌲 북서측 방풍림 & 강한 타감 수목 경계 (적송 · 측백 · 편백)'}
                   </text>
                   <text x="340" y="88" textAnchor="middle" fontSize="10.5" fill="#3f594a">
-                    겨울 찬바람 차단 + 솔잎 산성화/타감 구역 자연 격리 (허브밭과 3m+ 이격)
+                    {isCompact
+                      ? '소형 필지 그늘·타감 최소화 — 온실·쉼터를 북측에 붙여 남향 일조 확보'
+                      : '겨울 찬바람 차단 + 솔잎 산성화/타감 구역 자연 격리 (허브밭과 3m+ 이격)'}
                   </text>
                 </g>
 
