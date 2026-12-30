@@ -199,43 +199,59 @@ export const LandUsePlanner: React.FC = () => {
                   <text x="380" y="16" textAnchor="middle" fontSize="11" fontWeight="700" fill="#263d30">
                     ◀━━━━━━━━━━━━━━ 동서 9.1m (총 32.76㎡ · 9.91평 ≤ 33㎡) ━━━━━━━━━━━━━━▶
                   </text>
-                  <text x="155" y="32" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#1e4e52">
-                    독립 화장실 + 목욕실(사우나·욕조) + 추출 (상부 매트리스 다락)
+                  <text x="125" y="32" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#1e4e52">
+                    목욕실 + 독립 화장실 2.3m (상부 매트리스 다락)
                   </text>
-                  <text x="515" y="32" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#7a5111">
-                    건식 아틀리에 5.7m (노출 서까래 2.6~3.55m · 맞통풍 고창)
+                  <text x="470" y="32" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#7a5111">
+                    오픈 아틀리에 6.8m (7.4평! · 오픈 추출 싱크 + 노출 서까래 + 맞통풍 고창)
                   </text>
 
                   {/* Outer Building Wall (9.1m -> 690px, 3.6m -> 260px) */}
                   <rect x="35" y="44" width="690" height="260" rx="4" fill="#fffdf8" stroke="#222924" strokeWidth="4" />
 
                   {/* North High Clerestory Windows for Cross-Ventilation! */}
-                  <line x1="360" y1="44" x2="450" y2="44" stroke="#2b8a9c" strokeWidth="7" strokeDasharray="8 2" />
-                  <line x1="540" y1="44" x2="630" y2="44" stroke="#2b8a9c" strokeWidth="7" strokeDasharray="8 2" />
-                  <text x="495" y="57" textAnchor="middle" fontSize="9" fontWeight="700" fill="#1d6d7d">
+                  <line x1="390" y1="44" x2="480" y2="44" stroke="#2b8a9c" strokeWidth="7" strokeDasharray="8 2" />
+                  <line x1="555" y1="44" x2="645" y2="44" stroke="#2b8a9c" strokeWidth="7" strokeDasharray="8 2" />
+                  <text x="518" y="57" textAnchor="middle" fontSize="9" fontWeight="700" fill="#1d6d7d">
                     🪟 북측 상부 고창 ×2 (바닥 +2.1m · 틸트 개폐 → 맞통풍 배출!)
                   </text>
 
-                  {/* === WEST: SEPARATED BATH RITUAL + SEPARATE TOILET + EXTRACTION (x: 39..290, ~3.4m) === */}
-                  {/* Bath & Sauna Room (West-most, completely separated from toilet!) */}
-                  <rect x="39" y="62" width="150" height="238" fill="#e5f2f3" />
-                  <line x1="189" y1="44" x2="189" y2="304" stroke="#2e6f73" strokeWidth="3" />
-                  <rect x="184" y="160" width="10" height="36" fill="#fffdf8" stroke="#2e6f73" strokeWidth="1.5" />
+                  {/* === WEST: PRIVATE BATH + SEPARATE JAPANESE TOILET (x: 39..214, width 175px = 2.3m) === */}
+                  {/* Bath & Sauna Room (West) */}
+                  <rect x="39" y="62" width="175" height="238" fill="#e5f2f3" />
 
                   {/* 1-Person Sauna Booth (NW Corner: 1.1m x 1.05m) */}
-                  <rect x="44" y="66" width="88" height="82" rx="4" fill="#f3dfc1" stroke="#8c5a3c" strokeWidth="2" />
-                  <text x="88" y="94" textAnchor="middle" fontSize="10" fontWeight="700" fill="#6b3f24">
+                  <rect x="44" y="66" width="84" height="84" rx="4" fill="#f3dfc1" stroke="#8c5a3c" strokeWidth="2" />
+                  <text x="86" y="96" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#6b3f24">
                     🔥 1인 사우나
                   </text>
-                  <text x="88" y="110" textAnchor="middle" fontSize="8.8" fill="#7c5238">
+                  <text x="86" y="111" textAnchor="middle" fontSize="8.5" fill="#7c5238">
                     1.1 × 1.05m
                   </text>
-                  <text x="88" y="124" textAnchor="middle" fontSize="8" fill="#7c5238">
+                  <text x="86" y="125" textAnchor="middle" fontSize="7.8" fill="#7c5238">
                     편백 · 3kW 로일리
                   </text>
 
-                  {/* Shower / Changing Space inside Bath Room */}
-                  <text x="160" y="106" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#2e6f73">
+                  {/* Separate Japanese Toilet Room (NE of Wet Zone: 0.9m x 1.3m, independent wall & door!) */}
+                  <rect x="132" y="66" width="80" height="106" fill="#f2f4f0" stroke="#4f6356" strokeWidth="2.2" />
+                  <text x="172" y="96" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#263d30">
+                    🚽 독립
+                  </text>
+                  <text x="172" y="110" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#263d30">
+                    화장실
+                  </text>
+                  <text x="172" y="126" textAnchor="middle" fontSize="7.8" fill="#4f6356">
+                    0.9 × 1.3m
+                  </text>
+                  <text x="172" y="140" textAnchor="middle" fontSize="7.5" fontWeight="600" fill="#2b6e68">
+                    변기 상부
+                  </text>
+                  <text x="172" y="152" textAnchor="middle" fontSize="7.5" fontWeight="600" fill="#2b6e68">
+                    손세면 일체형
+                  </text>
+
+                  {/* Shower / Changing Space */}
+                  <text x="174" y="200" textAnchor="middle" fontSize="8.2" fontWeight="600" fill="#2e6f73">
                     샤워·탈의
                   </text>
 
@@ -263,85 +279,71 @@ export const LandUsePlanner: React.FC = () => {
                     통창 #2 야간 외부 시선 100% 차단 (츠보니와)
                   </text>
 
-                  {/* Separate Japanese-style Toilet Room (0.9m x 1.3m, independent wall & door!) */}
-                  <rect x="192" y="62" width="96" height="96" fill="#f2f4f0" stroke="#4f6356" strokeWidth="2" />
-                  <text x="240" y="92" textAnchor="middle" fontSize="10" fontWeight="700" fill="#263d30">
-                    🚽 독립 화장실
+                  {/* Wet/Dry Partition Wall (Shared Plumbing Wall!) */}
+                  <line x1="215" y1="44" x2="215" y2="304" stroke="#a85d3c" strokeWidth="4" />
+                  <rect x="209" y="100" width="12" height="32" fill="#fffdf8" stroke="#4f6356" strokeWidth="1.5" />
+                  <rect x="209" y="232" width="12" height="36" fill="#fffdf8" stroke="#a85d3c" strokeWidth="1.5" />
+
+                  {/* === EAST: EXPANDED OPEN ATELIER ZONE (x: 218..721, width 503px = 6.8m / 7.4평!) === */}
+                  <rect x="218" y="62" width="503" height="238" fill="#fcf8ef" />
+
+                  {/* OPEN EXTRACTION SINK COUNTER (North-West of Atelier, sharing toilet plumbing wall!) */}
+                  <rect x="224" y="66" width="136" height="54" rx="4" fill="#e5f4f5" stroke="#2e6f73" strokeWidth="2" />
+                  <text x="292" y="85" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#164549">
+                    ⚗️ 오픈 추출·세척 싱크대
                   </text>
-                  <text x="240" y="108" textAnchor="middle" fontSize="8.5" fill="#4f6356">
-                    0.9 × 1.3m (완전 분리)
+                  <text x="292" y="100" textAnchor="middle" fontSize="8" fill="#2e6f73">
+                    1.6m · 증류기·배기후드·붓/펄프 세척
                   </text>
-                  <text x="240" y="123" textAnchor="middle" fontSize="8" fontWeight="600" fill="#2b6e68">
-                    변기 상부 손세면대 일체형
-                  </text>
-                  <text x="240" y="138" textAnchor="middle" fontSize="8" fill="#5a635c">
-                    정화조 5인+ · 전용 배기팬
+                  <text x="292" y="113" textAnchor="middle" fontSize="7.5" fontWeight="600" fill="#1e4e52">
+                    (화장실 뒷벽 배관 공유 · 1걸음 동선!)
                   </text>
 
-                  {/* Extraction Sink & Distiller Bench (South of Toilet, x: 192..288) */}
-                  <rect x="194" y="166" width="92" height="132" rx="4" fill="#ffffff" stroke="#2e6f73" strokeWidth="2" />
-                  <text x="240" y="206" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1e4e52">
-                    ⚗️ 습식 추출
+                  {/* Mini Pantry (Microwave + Kettle) */}
+                  <rect x="366" y="66" width="76" height="54" rx="4" fill="#faeee8" stroke="#a85d3c" strokeWidth="1.5" />
+                  <text x="404" y="88" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#823618">
+                    ☕ 팬트리
                   </text>
-                  <text x="240" y="222" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1e4e52">
-                    싱크·증류대
+                  <text x="404" y="104" textAnchor="middle" fontSize="7.8" fill="#823618">
+                    전자레인지
                   </text>
-                  <text x="240" y="240" textAnchor="middle" fontSize="8.5" fill="#466966">
-                    1.4 × 0.65m
-                  </text>
-                  <text x="240" y="255" textAnchor="middle" fontSize="8" fill="#466966">
-                    인덕션 · 환기후드
-                  </text>
-                  <text x="240" y="269" textAnchor="middle" fontSize="8" fill="#466966">
-                    수제종이 펄프 세척
-                  </text>
-
-                  {/* Moisture Barrier Partition Wall */}
-                  <line x1="291" y1="44" x2="291" y2="304" stroke="#a85d3c" strokeWidth="4" />
-                  <rect x="285" y="162" width="12" height="36" fill="#fffdf8" stroke="#a85d3c" strokeWidth="1.5" />
-
-                  {/* === EAST: DRY ATELIER ZONE (x: 294..721, ~5.7m) === */}
-                  <rect x="294" y="62" width="427" height="238" fill="#fcf8ef" />
-
-                  {/* Mini Pantry (Microwave + Electric Kettle) at NW corner of Dry Zone */}
-                  <rect x="298" y="66" width="84" height="48" rx="4" fill="#faeee8" stroke="#a85d3c" strokeWidth="1.5" />
-                  <text x="340" y="86" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#823618">
-                    ☕ 미니 팬트리
-                  </text>
-                  <text x="340" y="102" textAnchor="middle" fontSize="8" fill="#823618">
-                    전자레인지 · 포트
+                  <text x="404" y="115" textAnchor="middle" fontSize="7.5" fill="#823618">
+                    전기포트
                   </text>
 
                   {/* North Full-Wall Archive & Drying Shelves + Dehumidifier */}
-                  <rect x="388" y="66" width="268" height="48" rx="4" fill="#e6efe8" stroke="#263d30" strokeWidth="1.5" />
-                  <text x="522" y="86" textAnchor="middle" fontSize="10" fontWeight="700" fill="#263d30">
-                    📚 북측 풀월 아카이브 · 건조 선반 (높이 1.8m까지)
+                  <rect x="448" y="66" width="212" height="54" rx="4" fill="#e6efe8" stroke="#263d30" strokeWidth="1.5" />
+                  <text x="554" y="87" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#263d30">
+                    📚 풀월 아카이브 · 건조 선반 (3.5m)
                   </text>
-                  <text x="522" y="102" textAnchor="middle" fontSize="8.3" fill="#466151">
-                    차광 오일장 · 안료 · 수제종이 건조 · 제습기 (상부 고창 확보!)
+                  <text x="554" y="103" textAnchor="middle" fontSize="8" fill="#466151">
+                    높이 1.8m까지 (상부 고창 확보) · 제습기
+                  </text>
+                  <text x="554" y="115" textAnchor="middle" fontSize="7.5" fill="#466151">
+                    차광 오일장 · 천연 안료 · 수제종이 건조
                   </text>
 
                   {/* Loft Ladder */}
-                  <rect x="298" y="120" width="58" height="22" rx="3" fill="#ead8be" stroke="#8c5a3c" />
-                  <text x="327" y="135" textAnchor="middle" fontSize="8" fontWeight="700" fill="#6b3f24">
+                  <rect x="224" y="128" width="56" height="22" rx="3" fill="#ead8be" stroke="#8c5a3c" />
+                  <text x="252" y="143" textAnchor="middle" fontSize="7.8" fontWeight="700" fill="#6b3f24">
                     🪜 다락 사다리
                   </text>
 
-                  {/* Main Wood Atelier Workbench (Also Dining Table!) */}
-                  <rect x="378" y="142" width="188" height="80" rx="6" fill="#ffffff" stroke="#b8822a" strokeWidth="2" />
-                  <text x="472" y="172" textAnchor="middle" fontSize="11" fontWeight="700" fill="#6e470c">
+                  {/* Main Wood Atelier Workbench (1-step behind Extraction Sink!) */}
+                  <rect x="318" y="148" width="212" height="80" rx="6" fill="#ffffff" stroke="#b8822a" strokeWidth="2.2" />
+                  <text x="424" y="177" textAnchor="middle" fontSize="11.2" fontWeight="700" fill="#6e470c">
                     🎨 원목 아틀리에 테이블 (식사 겸용)
                   </text>
-                  <text x="472" y="190" textAnchor="middle" fontSize="9.2" fill="#825b1d">
+                  <text x="424" y="195" textAnchor="middle" fontSize="9.2" fill="#825b1d">
                     2.2m × 0.95m (안료·점토·드로잉·간편식)
                   </text>
-                  <text x="472" y="206" textAnchor="middle" fontSize="8.2" fill="#825b1d">
-                    남향 통창 자연광 + 대각선 맞통풍
+                  <text x="424" y="211" textAnchor="middle" fontSize="8.2" fill="#2e6f73" fontWeight="600">
+                    뒤돌아 1걸음 → 추출 싱크 · 전자레인지 원스톱!
                   </text>
 
-                  {/* Cross-Ventilation Airflow Arrows (South T&T -> North High Clerestory!) */}
+                  {/* Cross-Ventilation Airflow Arrows */}
                   <path
-                    d="M 590 296 C 570 230, 440 160, 410 56"
+                    d="M 590 296 C 570 230, 465 155, 435 56"
                     stroke="#2b8a9c"
                     strokeWidth="2.2"
                     strokeDasharray="6 4"
@@ -349,48 +351,48 @@ export const LandUsePlanner: React.FC = () => {
                     markerEnd="url(#arrowWind)"
                   />
                   <path
-                    d="M 595 296 C 600 220, 595 140, 585 56"
+                    d="M 595 296 C 605 220, 605 140, 600 56"
                     stroke="#2b8a9c"
                     strokeWidth="2.2"
                     strokeDasharray="6 4"
                     fill="none"
                     markerEnd="url(#arrowWind)"
                   />
-                  <rect x="572" y="160" width="76" height="20" rx="10" fill="#e1f2f5" stroke="#2b8a9c" />
-                  <text x="610" y="174" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#1d6d7d">
+                  <rect x="572" y="164" width="76" height="20" rx="10" fill="#e1f2f5" stroke="#2b8a9c" />
+                  <text x="610" y="178" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#1d6d7d">
                     💨 맞통풍 라인
                   </text>
 
                   {/* East Plaster Wall & Easel */}
-                  <rect x="664" y="84" width="52" height="148" rx="4" fill="#f3ede1" stroke="#a69780" strokeDasharray="4 3" />
-                  <text x="690" y="156" textAnchor="middle" fontSize="9" fontWeight="700" fill="#5c4f3d" transform="rotate(-90 690 156)">
+                  <rect x="666" y="84" width="50" height="148" rx="4" fill="#f3ede1" stroke="#a69780" strokeDasharray="4 3" />
+                  <text x="691" y="156" textAnchor="middle" fontSize="9" fontWeight="700" fill="#5c4f3d" transform="rotate(-90 691 156)">
                     석회/규조토 미장 벽 + 이젤
                   </text>
 
-                  {/* Window Bench (Window Seat) along South Picture Window #1 */}
-                  <rect x="330" y="250" width="226" height="48" rx="4" fill="#f2dfc1" stroke="#9e6b21" strokeWidth="2" />
-                  <text x="443" y="271" textAnchor="middle" fontSize="10" fontWeight="700" fill="#6e470c">
+                  {/* Window Bench along South Picture Window #1 */}
+                  <rect x="290" y="250" width="260" height="48" rx="4" fill="#f2dfc1" stroke="#9e6b21" strokeWidth="2" />
+                  <text x="420" y="271" textAnchor="middle" fontSize="10" fontWeight="700" fill="#6e470c">
                     🛋️ 붙박이 창가 벤치 (윈도우 시트)
                   </text>
-                  <text x="443" y="287" textAnchor="middle" fontSize="8.3" fill="#7c541a">
-                    길이 3.0m × 깊이 55cm × 높이 43cm (하단 수납)
+                  <text x="420" y="287" textAnchor="middle" fontSize="8.3" fill="#7c541a">
+                    길이 3.2m × 깊이 55cm × 높이 43cm (하단 수납)
                   </text>
 
-                  {/* Picture Window #1 (South Main: 3.0m) + T&T Vent + Entry Door */}
-                  <line x1="330" y1="304" x2="556" y2="304" stroke="#2580b3" strokeWidth="8" />
-                  <line x1="564" y1="304" x2="616" y2="304" stroke="#2b8a9c" strokeWidth="6" strokeDasharray="6 2" />
-                  <line x1="626" y1="304" x2="696" y2="304" stroke="#a85d3c" strokeWidth="6" />
-                  <text x="443" y="321" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1d658f">
-                    🪟 통창 #1 (3.0m 3중 로이 픽스창)
+                  {/* Picture Window #1 (South Main: 3.2m) + T&T Vent + Entry Door */}
+                  <line x1="290" y1="304" x2="550" y2="304" stroke="#2580b3" strokeWidth="8" />
+                  <line x1="560" y1="304" x2="614" y2="304" stroke="#2b8a9c" strokeWidth="6" strokeDasharray="6 2" />
+                  <line x1="624" y1="304" x2="696" y2="304" stroke="#a85d3c" strokeWidth="6" />
+                  <text x="420" y="321" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1d658f">
+                    🪟 통창 #1 (3.2m 3중 로이 픽스창)
                   </text>
-                  <text x="590" y="321" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#1d6d7d">
+                  <text x="587" y="321" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#1d6d7d">
                     남측 환기창
                   </text>
-                  <text x="661" y="321" textAnchor="middle" fontSize="9" fontWeight="700" fill="#a85d3c">
+                  <text x="660" y="321" textAnchor="middle" fontSize="9" fontWeight="700" fill="#a85d3c">
                     🚪 출입문
                   </text>
 
-                  {/* South Engawa Deck + Outdoor Garden Hand-Wash Sink on East end! */}
+                  {/* South Engawa Deck + Outdoor Garden Hand-Wash Sink */}
                   <rect x="192" y="330" width="406" height="58" rx="6" fill="#e8dcc8" stroke="#8c6d46" strokeWidth="1.5" />
                   <text x="395" y="355" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#5e4526">
                     🪵 남향 툇마루(엔가와) 데크 (≤12㎡ 합법 · 처마 80cm)
@@ -399,7 +401,7 @@ export const LandUsePlanner: React.FC = () => {
                     무방부 탄화목/하드우드 · 남향 꽃밭 &amp; 온실 최단 연결
                   </text>
 
-                  {/* Outdoor Hand-wash Garden Sink (Next to Entry Door toward Greenhouse!) */}
+                  {/* Outdoor Hand-wash Garden Sink */}
                   <rect x="606" y="330" width="126" height="58" rx="6" fill="#e1f0f5" stroke="#2580b3" strokeWidth="2" />
                   <text x="669" y="354" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#165070">
                     🚰 야외 손세척 수전
@@ -426,47 +428,45 @@ export const LandUsePlanner: React.FC = () => {
                 >
                   <rect x="0" y="0" width="760" height="195" rx="8" fill="#f7f4ec" stroke="#d8d1c2" />
                   <text x="380" y="20" textAnchor="middle" fontSize="11" fontWeight="700" fill="#263d30">
-                    📐 동서 단면 입면도 — 전체 높이 3.95m (≤4.0m) &amp; 매트리스 전용 다락 vs 3.55m 오픈 서까래
+                    📐 동서 단면 입면도 — 전체 높이 3.95m (≤4.0m) &amp; 매트리스 다락(2.3m) vs 오픈 아틀리에(6.8m)
                   </text>
 
-                  {/* Ground line */}
                   <line x1="25" y1="172" x2="735" y2="172" stroke="#6e6556" strokeWidth="2" />
-
-                  {/* Sloped Roof */}
                   <polygon points="45,42 715,72 715,172 45,172" fill="#fffdf8" stroke="#222924" strokeWidth="2.5" />
                   <line x1="28" y1="41" x2="732" y2="73" stroke="#5e4526" strokeWidth="5" />
 
-                  {/* Wet + Toilet Zone 1F (2.25m) */}
-                  <rect x="47" y="96" width="244" height="75" fill="#ebf4f4" stroke="#2e6f73" strokeWidth="1.5" />
-                  <text x="169" y="128" textAnchor="middle" fontSize="10.2" fontWeight="700" fill="#1e4e52">
-                    1층 목욕실 · 독립 화장실 · 추출 (2.25m)
+                  {/* Private Bath & Separate Toilet 1F (2.3m width) */}
+                  <rect x="47" y="96" width="180" height="75" fill="#ebf4f4" stroke="#2e6f73" strokeWidth="1.5" />
+                  <text x="137" y="128" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#1e4e52">
+                    1층 목욕실 · 독립 화장실
                   </text>
-                  <text x="169" y="146" textAnchor="middle" fontSize="8.8" fill="#466966">
-                    사우나 · 반신욕조 | 분리 변기(상부 세면) | 싱크
-                  </text>
-
-                  {/* Sleeping Loft above Wet Zone */}
-                  <polygon points="47,45 291,56 291,95 47,95" fill="#f2e6d3" stroke="#8c5a3c" strokeWidth="1.5" />
-                  <text x="169" y="74" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#6b3f24">
-                    🛏️ 1인 취침 로프트 (매트리스 1개 전용 · 순수 1.1~1.3m)
-                  </text>
-                  <text x="169" y="88" textAnchor="middle" fontSize="8.2" fill="#7c5238">
-                    무난방 연면적 제외 · 건조/아카이브는 1층 북측 선반에서 처리!
+                  <text x="137" y="146" textAnchor="middle" fontSize="8.5" fill="#466966">
+                    사우나 · 반신욕조 | 분리 변기
                   </text>
 
-                  {/* Dry Atelier Open Rafter Ceiling */}
-                  <polygon points="293,57 713,74 713,171 293,171" fill="#fcf8ef" stroke="#b8822a" strokeWidth="1.5" />
-                  <line x1="350" y1="60" x2="350" y2="76" stroke="#6b4b35" strokeWidth="3" />
-                  <line x1="430" y1="63" x2="430" y2="79" stroke="#6b4b35" strokeWidth="3" />
-                  <line x1="510" y1="66" x2="510" y2="82" stroke="#6b4b35" strokeWidth="3" />
-                  <line x1="590" y1="69" x2="590" y2="85" stroke="#6b4b35" strokeWidth="3" />
-                  <line x1="665" y1="72" x2="665" y2="88" stroke="#6b4b35" strokeWidth="3" />
-
-                  <text x="503" y="114" textAnchor="middle" fontSize="11" fontWeight="700" fill="#6e470c">
-                    ✨ 건식 아틀리에 오픈 경사 천장 (2.6m ~ 3.55m) + 북측 상부 고창 맞통풍
+                  {/* Sleeping Loft above Bath/Toilet */}
+                  <polygon points="47,45 227,53 227,95 47,95" fill="#f2e6d3" stroke="#8c5a3c" strokeWidth="1.5" />
+                  <text x="137" y="73" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#6b3f24">
+                    🛏️ 1인 취침 로프트
                   </text>
-                  <text x="503" y="134" textAnchor="middle" fontSize="9.2" fill="#825b1d">
-                    다크 우드 노출 서까래 · 3.0m 통창 · 창가 벤치 · 미니 팬트리(전자레인지)
+                  <text x="137" y="88" textAnchor="middle" fontSize="8" fill="#7c5238">
+                    매트리스 1개 전용 (1.1~1.3m)
+                  </text>
+
+                  {/* Expanded Open Atelier (6.8m / 7.4py!) */}
+                  <polygon points="229,54 713,74 713,171 229,171" fill="#fcf8ef" stroke="#b8822a" strokeWidth="1.5" />
+                  <line x1="290" y1="57" x2="290" y2="73" stroke="#6b4b35" strokeWidth="3" />
+                  <line x1="370" y1="60" x2="370" y2="76" stroke="#6b4b35" strokeWidth="3" />
+                  <line x1="450" y1="63" x2="450" y2="79" stroke="#6b4b35" strokeWidth="3" />
+                  <line x1="530" y1="67" x2="530" y2="83" stroke="#6b4b35" strokeWidth="3" />
+                  <line x1="610" y1="70" x2="610" y2="86" stroke="#6b4b35" strokeWidth="3" />
+                  <line x1="675" y1="72" x2="675" y2="88" stroke="#6b4b35" strokeWidth="3" />
+
+                  <text x="471" y="114" textAnchor="middle" fontSize="11" fontWeight="700" fill="#6e470c">
+                    ✨ 초대형 오픈 아틀리에 (6.8m · 7.4평 · 천장고 2.6~3.55m)
+                  </text>
+                  <text x="471" y="134" textAnchor="middle" fontSize="9.2" fill="#825b1d">
+                    북측 일렬(오픈 추출 싱크 + 전자레인지 + 아카이브) · 3.2m 통창 · 맞통풍 고창
                   </text>
 
                   <text x="20" y="110" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#a85d3c" transform="rotate(-90 20 110)">
