@@ -13,7 +13,7 @@ export const LandUsePlanner: React.FC = () => {
   const [landPyeong, setLandPyeong] = useState<number>(250);
   const [selectedZoneId, setSelectedZoneId] = useState<string>('shelter');
   const [showFlow, setShowFlow] = useState<boolean>(true);
-  const [showShelterInterior, setShowShelterInterior] = useState<boolean>(false);
+  const [viewMode, setViewMode] = useState<'site' | 'shelter' | 'greenhouse'>('site');
 
   const selectedZone = SITE_ZONES[selectedZoneId] ?? SITE_ZONES.shelter;
   const landSqm = Math.round(landPyeong * 3.3058);
@@ -78,20 +78,42 @@ export const LandUsePlanner: React.FC = () => {
           <div className="chip-row">
             <button
               type="button"
-              className={`chip ${showFlow ? 'active' : ''}`}
-              onClick={() => setShowFlow((v) => !v)}
+              className={`chip ${viewMode === 'site' ? 'active' : ''}`}
+              onClick={() => setViewMode('site')}
             >
-              <Route size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-              작업 동선 {showFlow ? 'ON' : 'OFF'}
+              🗺️ 전체 토지 배치도
             </button>
             <button
               type="button"
-              className={`chip ${showShelterInterior ? 'active' : ''}`}
-              onClick={() => setShowShelterInterior((v) => !v)}
+              className={`chip ${viewMode === 'shelter' ? 'active' : ''}`}
+              onClick={() => {
+                setViewMode('shelter');
+                setSelectedZoneId('shelter');
+              }}
             >
               <Home size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
               10평 쉼터 내부 도면
             </button>
+            <button
+              type="button"
+              className={`chip ${viewMode === 'greenhouse' ? 'active' : ''}`}
+              onClick={() => {
+                setViewMode('greenhouse');
+                setSelectedZoneId('greenhouse');
+              }}
+            >
+              🌿 온실 내부 도면
+            </button>
+            {viewMode === 'site' && (
+              <button
+                type="button"
+                className={`chip ${showFlow ? 'active' : ''}`}
+                onClick={() => setShowFlow((v) => !v)}
+              >
+                <Route size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+                동선 {showFlow ? 'ON' : 'OFF'}
+              </button>
+            )}
           </div>
         </div>
 
@@ -132,8 +154,10 @@ export const LandUsePlanner: React.FC = () => {
           >
             <div className="card-title" style={{ marginBottom: 0 }}>
               <Layers size={18} />
-              {showShelterInterior
+              {viewMode === 'shelter'
                 ? '농촌체류형 쉼터 (10평 / 33㎡) 내부 구역 분리도'
+                : viewMode === 'greenhouse'
+                ? `농업용 온실 (약 ${greenhousePyeong}평 · 비포장 바닥) 내부 식물·시설 배치도`
                 : '생추어리 토지 배치 마스터플랜 (남향 기준)'}
             </div>
             <span className="badge badge-safe">
@@ -142,7 +166,7 @@ export const LandUsePlanner: React.FC = () => {
           </div>
 
           <div className="blueprint-box">
-            {showShelterInterior ? (
+            {viewMode === 'shelter' ? (
               <svg
                 viewBox="0 0 640 380"
                 width="100%"
@@ -244,6 +268,135 @@ export const LandUsePlanner: React.FC = () => {
                 </text>
                 <text x="538" y="318" textAnchor="middle" fontSize="9.5" fill="#263d30">
                   습도 45~50% 유지
+                </text>
+              </svg>
+            ) : viewMode === 'greenhouse' ? (
+              <svg
+                viewBox="0 0 660 400"
+                width="100%"
+                style={{ display: 'block' }}
+                aria-label="농업용 온실 내부 식물 및 시설 배치도"
+              >
+                {/* Greenhouse outer frame */}
+                <rect x="18" y="18" width="624" height="364" rx="14" fill="#f6fbfa" stroke="#2b6e68" strokeWidth="3" />
+                <text x="330" y="38" textAnchor="middle" fontSize="11" fontWeight="700" fill="#2b6e68">
+                  북측 (N) — 채광을 가리지 않는 전처리 · 건조 · 보관 시설 존 (바닥: 쇄석/야자매트 비포장)
+                </text>
+
+                {/* North Zone: Mobile Worktable, Hanging Drying, Storage Rack */}
+                <rect x="34" y="48" width="185" height="92" rx="8" fill="#ffffff" stroke="#5b9a94" strokeWidth="1.5" />
+                <text x="126" y="74" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1d4f4b">
+                  ① 이동식 스텐 간이 작업대
+                </text>
+                <text x="126" y="94" textAnchor="middle" fontSize="10" fill="#466966">
+                  바퀴형(비고정) · 1차 흙 털기
+                </text>
+                <text x="126" y="111" textAnchor="middle" fontSize="10" fill="#466966">
+                  분갈이 · 삽목 · 수확물 정리
+                </text>
+                <text x="126" y="128" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#2b6e68">
+                  ← 쉼터 출입구 최단 연결
+                </text>
+
+                <rect x="234" y="48" width="192" height="92" rx="8" fill="#fdf6e7" stroke="#c28d38" strokeWidth="1.5" />
+                <text x="330" y="74" textAnchor="middle" fontSize="12" fontWeight="700" fill="#7c510f">
+                  ② 그늘 자연 건조 존
+                </text>
+                <text x="330" y="94" textAnchor="middle" fontSize="10" fill="#7d5c28">
+                  천장 행잉 건조망 + 다단 건조대
+                </text>
+                <text x="330" y="111" textAnchor="middle" fontSize="10" fill="#7d5c28">
+                  수확 허브·꽃잎·추출 찌꺼기 건조
+                </text>
+                <text x="330" y="128" textAnchor="middle" fontSize="9.5" fill="#9c6b17">
+                  환기팬 통풍 라인 배치
+                </text>
+
+                <rect x="441" y="48" width="185" height="92" rx="8" fill="#f0ece3" stroke="#8a7a63" strokeWidth="1.5" />
+                <text x="533" y="74" textAnchor="middle" fontSize="12" fontWeight="700" fill="#4d4131">
+                  ③ 도구·자재 보관 선반
+                </text>
+                <text x="533" y="94" textAnchor="middle" fontSize="10" fill="#635645">
+                  농기구 · 화분 · 마사토/퇴비
+                </text>
+                <text x="533" y="111" textAnchor="middle" fontSize="10" fill="#635645">
+                  황토/백토 포대 · 전정가위
+                </text>
+                <text x="533" y="128" textAnchor="middle" fontSize="9.5" fill="#73634e">
+                  별도 창고 없이 깔끔히 통합
+                </text>
+
+                {/* Central Walkway */}
+                <rect x="34" y="152" width="592" height="32" rx="6" fill="#e6e2d5" stroke="#c7bfb0" strokeDasharray="5 3" />
+                <text x="330" y="172" textAnchor="middle" fontSize="11" fontWeight="600" fill="#544d40">
+                  🚶 중앙 작업 통로 (폭 1.2m · 수레 이동 가능 · 야자매트/쇄석 마감)
+                </text>
+
+                {/* South-West: Mediterranean Dry Herb Bed */}
+                <rect x="34" y="198" width="248" height="156" rx="10" fill="#e6f2e8" stroke="#2d6a4f" strokeWidth="2" />
+                <text x="158" y="224" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#1e4231">
+                  ☀️ 남서측 건조 허브 베드 (극배수)
+                </text>
+                <text x="158" y="246" textAnchor="middle" fontSize="11" fill="#2f5944">
+                  로즈마리 · 라벤더 · 타임 · 세이지
+                </text>
+                <text x="158" y="268" textAnchor="middle" fontSize="10" fill="#446956">
+                  • 공통점: 강한 햇빛 + 건조·배수 최우선
+                </text>
+                <text x="158" y="286" textAnchor="middle" fontSize="10" fill="#446956">
+                  • 높은 이랑/마사토 혼용으로 과습 방지
+                </text>
+                <text x="158" y="304" textAnchor="middle" fontSize="10" fill="#446956">
+                  • 지중해성 허브끼리 동반 생육 우수
+                </text>
+                <text x="158" y="334" textAnchor="middle" fontSize="10" fontWeight="700" fill="#2d6a4f">
+                  사계절 연속 수확 메인 구역
+                </text>
+
+                {/* South-Center: Geranium & Lemongrass */}
+                <rect x="296" y="198" width="184" height="156" rx="10" fill="#fdf2e4" stroke="#c28024" strokeWidth="2" />
+                <text x="388" y="224" textAnchor="middle" fontSize="12" fontWeight="700" fill="#7c4d0f">
+                  🌺 남중측 향기·섬유 존
+                </text>
+                <text x="388" y="246" textAnchor="middle" fontSize="11" fill="#8f5d1a">
+                  로즈 제라늄 · 레몬그라스
+                </text>
+                <text x="388" y="268" textAnchor="middle" fontSize="10" fill="#7a5a2b">
+                  • 물 요구량 중간 (건조존과 분리)
+                </text>
+                <text x="388" y="286" textAnchor="middle" fontSize="10" fill="#7a5a2b">
+                  • 제라늄: 온실 해충 기피 방패
+                </text>
+                <text x="388" y="304" textAnchor="middle" fontSize="10" fill="#7a5a2b">
+                  • 레몬그라스: 수제종이 긴 섬유
+                </text>
+                <text x="388" y="334" textAnchor="middle" fontSize="10" fontWeight="700" fill="#a86a19">
+                  봄~가을 폭풍 성장 · 겨울 월동
+                </text>
+
+                {/* South-East Corner: Eucalyptus Isolated Pot */}
+                <rect x="494" y="198" width="132" height="156" rx="10" fill="#fbecef" stroke="#a85d3c" strokeWidth="2" />
+                <text x="560" y="224" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#873419">
+                  🚧 타감 격리 코너
+                </text>
+                <text x="560" y="246" textAnchor="middle" fontSize="11" fill="#9c4223">
+                  유칼립투스
+                </text>
+                <text x="560" y="268" textAnchor="middle" fontSize="9.5" fill="#7a4533">
+                  대형 독립 화분 2~3개
+                </text>
+                <text x="560" y="286" textAnchor="middle" fontSize="9.5" fill="#7a4533">
+                  강한 타감작용 격리
+                </text>
+                <text x="560" y="304" textAnchor="middle" fontSize="9.5" fill="#7a4533">
+                  낙엽은 천연 염료로!
+                </text>
+                <text x="560" y="334" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#a85d3c">
+                  (감귤류 화분도 여기)
+                </text>
+
+                <text x="330" y="373" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#2b6e68">
+                  ☀️ 남측 (S) — 최대 채광면 · 측창 자동 개폐기 &amp; 관수 라인
                 </text>
               </svg>
             ) : (
@@ -505,6 +658,34 @@ export const LandUsePlanner: React.FC = () => {
               도면의 각 구역을 클릭하면 우측에 상세 설계가 표시됩니다
             </span>
           </div>
+
+          {viewMode === 'greenhouse' && (
+            <div className="grid-2" style={{ marginTop: 14, gap: 12 }}>
+              <div className="alert alert-info" style={{ marginBottom: 0 }}>
+                <div>
+                  <strong>✅ 온실 내부 허용·안전 시설 (농업 목적 부합)</strong>
+                  <ul style={{ margin: '6px 0 0', paddingLeft: 16, fontSize: '0.8rem' }}>
+                    <li>이동식(바퀴형) 간이 작업대 — 분갈이·수확물 1차 손질</li>
+                    <li>행잉 자연 건조망 · 조립식 재배 베드 · 화분 선반</li>
+                    <li>농기구·퇴비·화분·천연 점토 원료 보관 선반</li>
+                    <li>점적 관수, 환기팬, 차광막, 자동 개폐기, 빗물 연결</li>
+                    <li>바닥: 흙 + 제초매트 / 쇄석(자갈) / 야자매트 (투수성 유지)</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="alert alert-danger" style={{ marginBottom: 0 }}>
+                <div>
+                  <strong>❌ 온실 내부 금지·단속 위험 시설</strong>
+                  <ul style={{ margin: '6px 0 0', paddingLeft: 16, fontSize: '0.8rem' }}>
+                    <li>바닥 전면 콘크리트 타설 (농지 훼손·위성 단속 1순위)</li>
+                    <li>고정식 주방·침실·화장실·보일러 설치 (주거화 간주)</li>
+                    <li>화기(가스레인지) 상시 설치 · 카페/전시장 개조</li>
+                    <li>👉 추출·배합·휴식은 반드시 <strong>10평 체류형 쉼터</strong>로 분리!</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Right: Selected Zone Inspector */}

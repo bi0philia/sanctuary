@@ -1,17 +1,21 @@
 import React, { useState } from 'react';
 import {
   Calculator,
+  CalendarDays,
   Compass,
   Palette,
   ShieldAlert,
   Trees,
+  Wrench,
 } from 'lucide-react';
 import { ArtMaterialsLab } from './components/ArtMaterialsLab';
 import { BudgetPlanner } from './components/BudgetPlanner';
+import { CropCalendar } from './components/CropCalendar';
+import { EquipmentGuide } from './components/EquipmentGuide';
 import { LandUsePlanner } from './components/LandUsePlanner';
 import { LegalChecker } from './components/LegalChecker';
 
-type TabId = 'landuse' | 'art' | 'legal' | 'budget';
+type TabId = 'landuse' | 'calendar' | 'equipment' | 'art' | 'legal' | 'budget';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('landuse');
@@ -31,7 +35,7 @@ export const App: React.FC = () => {
                   <span>1인 아로마 추출 &amp; 100% 생분해 예술 작업실 마스터플랜</span>
                 </div>
                 <div className="brand-sub">
-                  2채 집중형(10평 체류형 쉼터 + 농업용 온실) 토지 배치 · 작업 동선 · 제로케미컬 재료 · 법적 인허가 · 자금 계획 통합 플래너
+                  2채 집중형(10평 체류형 쉼터 + 농업용 온실) 토지·내부 도면 · 파종/수확 캘린더 · 시설/장비 · 제로케미컬 재료 · 인허가 · 자금 플래너
                 </div>
               </div>
             </div>
@@ -43,32 +47,48 @@ export const App: React.FC = () => {
               className={`nav-tab ${activeTab === 'landuse' ? 'active' : ''}`}
               onClick={() => setActiveTab('landuse')}
             >
-              <Compass size={17} />
-              토지 배치 &amp; 동선
+              <Compass size={16} />
+              토지·쉼터·온실 도면
+            </button>
+            <button
+              type="button"
+              className={`nav-tab ${activeTab === 'calendar' ? 'active' : ''}`}
+              onClick={() => setActiveTab('calendar')}
+            >
+              <CalendarDays size={16} />
+              파종·수확 캘린더
+            </button>
+            <button
+              type="button"
+              className={`nav-tab ${activeTab === 'equipment' ? 'active' : ''}`}
+              onClick={() => setActiveTab('equipment')}
+            >
+              <Wrench size={16} />
+              시설·장비 체크리스트
             </button>
             <button
               type="button"
               className={`nav-tab ${activeTab === 'art' ? 'active' : ''}`}
               onClick={() => setActiveTab('art')}
             >
-              <Palette size={17} />
-              100% 생분해 재료 랩
+              <Palette size={16} />
+              생분해 재료 랩
             </button>
             <button
               type="button"
               className={`nav-tab ${activeTab === 'legal' ? 'active' : ''}`}
               onClick={() => setActiveTab('legal')}
             >
-              <ShieldAlert size={17} />
-              토지·인허가 체커
+              <ShieldAlert size={16} />
+              토지·인허가
             </button>
             <button
               type="button"
               className={`nav-tab ${activeTab === 'budget' ? 'active' : ''}`}
               onClick={() => setActiveTab('budget')}
             >
-              <Calculator size={17} />
-              자금 &amp; 일정 플래너
+              <Calculator size={16} />
+              자금·일정
             </button>
           </nav>
         </div>
@@ -76,6 +96,8 @@ export const App: React.FC = () => {
 
       <main className="main-content">
         {activeTab === 'landuse' && <LandUsePlanner />}
+        {activeTab === 'calendar' && <CropCalendar />}
+        {activeTab === 'equipment' && <EquipmentGuide />}
         {activeTab === 'art' && <ArtMaterialsLab />}
         {activeTab === 'legal' && <LegalChecker />}
         {activeTab === 'budget' && <BudgetPlanner />}
