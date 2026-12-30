@@ -5,6 +5,7 @@ import {
   Compass,
   Palette,
   ShieldAlert,
+  Sprout,
   Trees,
   Wrench,
 } from 'lucide-react';
@@ -13,9 +14,17 @@ import { BudgetPlanner } from './components/BudgetPlanner';
 import { CropCalendar } from './components/CropCalendar';
 import { EquipmentGuide } from './components/EquipmentGuide';
 import { LandUsePlanner } from './components/LandUsePlanner';
+import { LandscapePlanner } from './components/LandscapePlanner';
 import { LegalChecker } from './components/LegalChecker';
 
-type TabId = 'landuse' | 'calendar' | 'equipment' | 'art' | 'legal' | 'budget';
+type TabId =
+  | 'landuse'
+  | 'landscape'
+  | 'calendar'
+  | 'equipment'
+  | 'art'
+  | 'legal'
+  | 'budget';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabId>('landuse');
@@ -49,6 +58,14 @@ export const App: React.FC = () => {
             >
               <Compass size={16} />
               토지·쉼터·온실 도면
+            </button>
+            <button
+              type="button"
+              className={`nav-tab ${activeTab === 'landscape' ? 'active' : ''}`}
+              onClick={() => setActiveTab('landscape')}
+            >
+              <Sprout size={16} />
+              조경·식재·베드 설계
             </button>
             <button
               type="button"
@@ -96,6 +113,7 @@ export const App: React.FC = () => {
 
       <main className="main-content">
         {activeTab === 'landuse' && <LandUsePlanner />}
+        {activeTab === 'landscape' && <LandscapePlanner />}
         {activeTab === 'calendar' && <CropCalendar />}
         {activeTab === 'equipment' && <EquipmentGuide />}
         {activeTab === 'art' && <ArtMaterialsLab />}
