@@ -4,6 +4,7 @@ import {
   CalendarDays,
   Compass,
   Droplets,
+  Image as ImageIcon,
   Palette,
   ShieldAlert,
   Sprout,
@@ -18,6 +19,7 @@ import { HydroponicsLab } from './components/HydroponicsLab';
 import { LandUsePlanner } from './components/LandUsePlanner';
 import { LandscapePlanner } from './components/LandscapePlanner';
 import { LegalChecker } from './components/LegalChecker';
+import { VisionBoard } from './components/VisionBoard';
 
 type TabId =
   | 'landuse'
@@ -26,6 +28,7 @@ type TabId =
   | 'calendar'
   | 'equipment'
   | 'art'
+  | 'vision'
   | 'legal'
   | 'budget';
 
@@ -104,6 +107,14 @@ export const App: React.FC = () => {
             </button>
             <button
               type="button"
+              className={`nav-tab ${activeTab === 'vision' ? 'active' : ''}`}
+              onClick={() => setActiveTab('vision')}
+            >
+              <ImageIcon size={16} />
+              비전 보드 (참)
+            </button>
+            <button
+              type="button"
               className={`nav-tab ${activeTab === 'legal' ? 'active' : ''}`}
               onClick={() => setActiveTab('legal')}
             >
@@ -129,6 +140,7 @@ export const App: React.FC = () => {
         {activeTab === 'calendar' && <CropCalendar />}
         {activeTab === 'equipment' && <EquipmentGuide />}
         {activeTab === 'art' && <ArtMaterialsLab />}
+        {activeTab === 'vision' && <VisionBoard />}
         {activeTab === 'legal' && <LegalChecker />}
         {activeTab === 'budget' && <BudgetPlanner />}
       </main>
