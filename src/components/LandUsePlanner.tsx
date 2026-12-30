@@ -1,0 +1,560 @@
+import React, { useState } from 'react';
+import {
+  Compass,
+  Eye,
+  Home,
+  Layers,
+  Route,
+  Wind,
+} from 'lucide-react';
+import { SITE_ZONES } from '../data/sanctuaryData';
+
+export const LandUsePlanner: React.FC = () => {
+  const [landPyeong, setLandPyeong] = useState<number>(250);
+  const [selectedZoneId, setSelectedZoneId] = useState<string>('shelter');
+  const [showFlow, setShowFlow] = useState<boolean>(true);
+  const [showShelterInterior, setShowShelterInterior] = useState<boolean>(false);
+
+  const selectedZone = SITE_ZONES[selectedZoneId] ?? SITE_ZONES.shelter;
+  const landSqm = Math.round(landPyeong * 3.3058);
+  const greenhousePyeong = Math.min(35, Math.max(15, Math.round(landPyeong * 0.11)));
+  const shelterPyeong = 10;
+  const openFieldPyeong = Math.max(
+    40,
+    landPyeong - shelterPyeong - greenhousePyeong - Math.round(landPyeong * 0.22)
+  );
+
+  return (
+    <div>
+      <div className="section-intro">
+        <h2>토지 배치 (Land-Use) &amp; 2채 집중형 작업 동선 시뮬레이터</h2>
+        <p>
+          <strong>농촌체류형 쉼터(10평) + 넉넉한 농업용 온실</strong> 2채 집중형으로 창고 단속 리스크를 없애고, 타감작용 격리·북서풍 차단·최단 작업 동선을 한 번에 설계한 배치도입니다. 구역을 클릭해 상세 설계를 확인하세요.
+        </p>
+      </div>
+
+      {/* Top Controls */}
+      <div className="card" style={{ marginBottom: 18, padding: 16 }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 14,
+          }}
+        >
+          <div style={{ flex: '1 1 260px' }}>
+            <div className="field-label" style={{ marginBottom: 4 }}>
+              <span>검토 중인 토지 면적</span>
+              <strong style={{ color: 'var(--moss)' }}>
+                {landPyeong}평 (약 {landSqm.toLocaleString()}㎡)
+              </strong>
+            </div>
+            <input
+              type="range"
+              min={120}
+              max={500}
+              step={10}
+              value={landPyeong}
+              onChange={(e) => setLandPyeong(Number(e.target.value))}
+              className="range-slider"
+            />
+          </div>
+
+          <div className="chip-row">
+            {[150, 200, 250, 300, 400].map((p) => (
+              <button
+                key={p}
+                type="button"
+                className={`chip ${landPyeong === p ? 'active' : ''}`}
+                onClick={() => setLandPyeong(p)}
+              >
+                {p}평
+              </button>
+            ))}
+          </div>
+
+          <div className="chip-row">
+            <button
+              type="button"
+              className={`chip ${showFlow ? 'active' : ''}`}
+              onClick={() => setShowFlow((v) => !v)}
+            >
+              <Route size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+              작업 동선 {showFlow ? 'ON' : 'OFF'}
+            </button>
+            <button
+              type="button"
+              className={`chip ${showShelterInterior ? 'active' : ''}`}
+              onClick={() => setShowShelterInterior((v) => !v)}
+            >
+              <Home size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+              10평 쉼터 내부 도면
+            </button>
+          </div>
+        </div>
+
+        <div className="grid-3" style={{ marginTop: 12 }}>
+          <div className="kpi-box" style={{ padding: 10 }}>
+            <div className="kpi-label">농촌체류형 쉼터 (고정 상한)</div>
+            <div style={{ fontWeight: 700, color: 'var(--moss)' }}>
+              10평 (33㎡ 이하 · 주택 수 미포함)
+            </div>
+          </div>
+          <div className="kpi-box" style={{ padding: 10 }}>
+            <div className="kpi-label">권장 농업용 온실 (재배+건조+보관)</div>
+            <div style={{ fontWeight: 700, color: 'var(--moss)' }}>
+              약 {greenhousePyeong}평 ({Math.round(greenhousePyeong * 3.3)}㎡)
+            </div>
+          </div>
+          <div className="kpi-box" style={{ padding: 10 }}>
+            <div className="kpi-label">노지 재배·방풍림·순환 정원</div>
+            <div style={{ fontWeight: 700, color: 'var(--moss)' }}>
+              약 {openFieldPyeong}평+ (타감 격리 배치)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid-2-wide">
+        {/* Left: Interactive Blueprint SVG */}
+        <div className="card">
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: 10,
+              flexWrap: 'wrap',
+              gap: 8,
+            }}
+          >
+            <div className="card-title" style={{ marginBottom: 0 }}>
+              <Layers size={18} />
+              {showShelterInterior
+                ? '농촌체류형 쉼터 (10평 / 33㎡) 내부 구역 분리도'
+                : '생추어리 토지 배치 마스터플랜 (남향 기준)'}
+            </div>
+            <span className="badge badge-safe">
+              <Compass size={12} /> 상단: 북(N) / 하단: 남(S · 일조)
+            </span>
+          </div>
+
+          <div className="blueprint-box">
+            {showShelterInterior ? (
+              <svg
+                viewBox="0 0 640 380"
+                width="100%"
+                style={{ display: 'block' }}
+                aria-label="10평 쉼터 내부 구역 분리도"
+              >
+                <rect x="20" y="20" width="600" height="340" rx="12" fill="#fffdf8" stroke="#263d30" strokeWidth="3" />
+
+                {/* Wet Zone */}
+                <rect x="35" y="35" width="185" height="310" rx="8" fill="#e2eff0" stroke="#2e6f73" strokeWidth="2" />
+                <text x="127" y="65" textAnchor="middle" fontWeight="700" fontSize="14" fill="#1e4e52">
+                  ① 습식 존 (약 3평)
+                </text>
+                <text x="127" y="88" textAnchor="middle" fontSize="11" fill="#3a6366">
+                  아로마 증류기 · 세척 싱크
+                </text>
+                <rect x="52" y="108" width="150" height="58" rx="6" fill="#ffffff" stroke="#6aa5a9" />
+                <text x="127" y="133" textAnchor="middle" fontSize="11" fontWeight="600" fill="#1e4e52">
+                  증류기 작업대 + 환기후드
+                </text>
+                <text x="127" y="150" textAnchor="middle" fontSize="10" fill="#527477">
+                  전용 20A 콘센트 (계약전력 확인)
+                </text>
+                <rect x="52" y="182" width="150" height="62" rx="6" fill="#ffffff" stroke="#6aa5a9" />
+                <text x="127" y="208" textAnchor="middle" fontSize="11" fontWeight="600" fill="#1e4e52">
+                  깊은 스텐 싱크 &amp; 펄프 수조
+                </text>
+                <text x="127" y="226" textAnchor="middle" fontSize="10" fill="#527477">
+                  거름망 배수 · 방수 바닥
+                </text>
+                <rect x="52" y="260" width="150" height="65" rx="6" fill="#d4e6e8" stroke="#6aa5a9" strokeDasharray="4 3" />
+                <text x="127" y="288" textAnchor="middle" fontSize="11" fontWeight="600" fill="#1e4e52">
+                  간이 화장실 / 정화조 연결
+                </text>
+                <text x="127" y="306" textAnchor="middle" fontSize="10" fill="#3a6366">
+                  (체류형 쉼터 필수 설비)
+                </text>
+
+                {/* Partition Wall */}
+                <line x1="230" y1="35" x2="230" y2="345" stroke="#a85d3c" strokeWidth="3" strokeDasharray="8 5" />
+                <text x="230" y="190" textAnchor="middle" fontSize="10" fontWeight="700" fill="#a85d3c" transform="rotate(-90 230 190)">
+                  습기 차단 가벽 / 슬라이딩 도어
+                </text>
+
+                {/* Dry Zone */}
+                <rect x="242" y="35" width="218" height="310" rx="8" fill="#faf3e6" stroke="#b8822a" strokeWidth="2" />
+                <text x="351" y="65" textAnchor="middle" fontWeight="700" fontSize="14" fill="#7a5111">
+                  ② 건식 존 (약 4.5평)
+                </text>
+                <text x="351" y="88" textAnchor="middle" fontSize="11" fill="#8f6727">
+                  안료 배합 · 천연 점토 · 드로잉
+                </text>
+                <rect x="262" y="112" width="178" height="120" rx="8" fill="#fff" stroke="#d4a759" strokeWidth="1.5" />
+                <text x="351" y="158" textAnchor="middle" fontSize="12" fontWeight="700" fill="#5e3e0c">
+                  메인 원목 아틀리에 테이블
+                </text>
+                <text x="351" y="178" textAnchor="middle" fontSize="10.5" fill="#7a5c2a">
+                  유리 연마판 · 막자사발 · 한지 드로잉
+                </text>
+                <text x="351" y="196" textAnchor="middle" fontSize="10" fill="#7a5c2a">
+                  남향 채광창 확보 (자연광 색감 확인)
+                </text>
+                <rect x="262" y="252" width="178" height="72" rx="6" fill="#fff" stroke="#d4a759" />
+                <text x="351" y="284" textAnchor="middle" fontSize="11" fontWeight="600" fill="#5e3e0c">
+                  1인 휴식 데이베드 / 기록 책상
+                </text>
+                <text x="351" y="302" textAnchor="middle" fontSize="10" fill="#7a5c2a">
+                  작업 일지 · 아로마 레시피 노트
+                </text>
+
+                {/* Drying & Archive Zone */}
+                <rect x="472" y="35" width="133" height="310" rx="8" fill="#e9efe9" stroke="#263d30" strokeWidth="2" />
+                <text x="538" y="65" textAnchor="middle" fontWeight="700" fontSize="13" fill="#263d30">
+                  ③ 건조·아카이브
+                </text>
+                <text x="538" y="84" textAnchor="middle" fontSize="10.5" fill="#476353">
+                  (약 2.5평)
+                </text>
+                <rect x="484" y="104" width="109" height="86" rx="6" fill="#fff" stroke="#6f8f7c" />
+                <text x="538" y="138" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#263d30">
+                  벽면·천장 건조 선반
+                </text>
+                <text x="538" y="156" textAnchor="middle" fontSize="9.5" fill="#526b5c">
+                  수제 종이 · 점토 오브제
+                </text>
+                <text x="538" y="172" textAnchor="middle" fontSize="9.5" fill="#526b5c">
+                  평면/행잉 건조
+                </text>
+                <rect x="484" y="204" width="109" height="62" rx="6" fill="#fff" stroke="#6f8f7c" />
+                <text x="538" y="232" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#263d30">
+                  차광 아카이브 장
+                </text>
+                <text x="538" y="249" textAnchor="middle" fontSize="9.5" fill="#526b5c">
+                  오일·안료 밀폐 보관
+                </text>
+                <rect x="484" y="278" width="109" height="52" rx="6" fill="#d5e5d9" stroke="#263d30" />
+                <text x="538" y="302" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#263d30">
+                  제습기 상시존
+                </text>
+                <text x="538" y="318" textAnchor="middle" fontSize="9.5" fill="#263d30">
+                  습도 45~50% 유지
+                </text>
+              </svg>
+            ) : (
+              <svg
+                viewBox="0 0 680 450"
+                width="100%"
+                style={{ display: 'block' }}
+                aria-label="생추어리 토지 배치도"
+              >
+                {/* Land Boundary */}
+                <rect x="14" y="14" width="652" height="422" rx="14" fill="#f4f1e8" stroke="#8a9685" strokeWidth="2" strokeDasharray="6 4" />
+
+                {/* Winter NW Wind Arrow */}
+                <g opacity="0.75">
+                  <path d="M 32 32 L 78 60" stroke="#4a7c9b" strokeWidth="2.5" markerEnd="url(#arrowBlue)" />
+                  <text x="30" y="26" fontSize="10" fontWeight="700" fill="#3a6682">
+                    겨울 북서풍 ↘
+                  </text>
+                </g>
+
+                <defs>
+                  <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#4a7c9b" />
+                  </marker>
+                  <marker id="arrowFlow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#a85d3c" />
+                  </marker>
+                </defs>
+
+                {/* Zone 1: NW Windbreak (Allelopathy isolated conifers) */}
+                <g
+                  className="zone-clickable"
+                  onClick={() => setSelectedZoneId('windbreak')}
+                >
+                  <rect
+                    x="30"
+                    y="42"
+                    width="620"
+                    height="62"
+                    rx="10"
+                    fill={selectedZoneId === 'windbreak' ? '#c5dccb' : '#d8e6db'}
+                    stroke="#263d30"
+                    strokeWidth={selectedZoneId === 'windbreak' ? 3 : 1.5}
+                  />
+                  <text x="340" y="68" textAnchor="middle" fontWeight="700" fontSize="13" fill="#1e3629">
+                    🌲 북서측 방풍림 &amp; 강한 타감 수목 경계 (적송 · 측백 · 편백)
+                  </text>
+                  <text x="340" y="88" textAnchor="middle" fontSize="10.5" fill="#3f594a">
+                    겨울 찬바람 차단 + 솔잎 산성화/타감 구역 자연 격리 (허브밭과 3m+ 이격)
+                  </text>
+                </g>
+
+                {/* Zone 2: Shelter (10py) */}
+                <g
+                  className="zone-clickable"
+                  onClick={() => setSelectedZoneId('shelter')}
+                >
+                  <rect
+                    x="36"
+                    y="126"
+                    width="220"
+                    height="122"
+                    rx="10"
+                    fill={selectedZoneId === 'shelter' ? '#f5dfc4' : '#f9ead7'}
+                    stroke="#a85d3c"
+                    strokeWidth={selectedZoneId === 'shelter' ? 3 : 2}
+                  />
+                  <text x="146" y="156" textAnchor="middle" fontWeight="700" fontSize="13.5" fill="#7d3a1d">
+                    🏡 농촌체류형 쉼터 (10평)
+                  </text>
+                  <text x="146" y="176" textAnchor="middle" fontSize="11" fill="#8f4c2f">
+                    연면적 33㎡ 이하 · 핵심 아틀리에
+                  </text>
+                  <text x="146" y="198" textAnchor="middle" fontSize="10" fill="#6b4432">
+                    습식(추출·펄프) | 건식(재료·드로잉)
+                  </text>
+                  <text x="146" y="216" textAnchor="middle" fontSize="10" fill="#6b4432">
+                    건조·아카이브(제습기) · 전기 5kW+
+                  </text>
+                  <text x="146" y="236" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#a85d3c">
+                    [클릭: 상세 설계 확인]
+                  </text>
+                </g>
+
+                {/* Zone 3: Agricultural Greenhouse */}
+                <g
+                  className="zone-clickable"
+                  onClick={() => setSelectedZoneId('greenhouse')}
+                >
+                  <rect
+                    x="306"
+                    y="122"
+                    width="340"
+                    height="130"
+                    rx="10"
+                    fill={selectedZoneId === 'greenhouse' ? '#d4ebe8' : '#e4f3f1'}
+                    stroke="#2b6e68"
+                    strokeWidth={selectedZoneId === 'greenhouse' ? 3 : 2}
+                  />
+                  <text x="476" y="152" textAnchor="middle" fontWeight="700" fontSize="13.5" fill="#1d4f4b">
+                    🌿 농업용 온실 (약 {greenhousePyeong}평 · 비포장 바닥)
+                  </text>
+                  <text x="476" y="172" textAnchor="middle" fontSize="11" fill="#2c635e">
+                    사계절 재배 + 1차 손질·자연 건조 + 도구 보관 통합
+                  </text>
+                  <text x="476" y="196" textAnchor="middle" fontSize="10" fill="#3b5e5b">
+                    로즈마리 · 라벤더 · 타임 · 세이지 · 레몬그라스 · 제라늄
+                  </text>
+                  <text x="476" y="214" textAnchor="middle" fontSize="10" fill="#3b5e5b">
+                    유칼립투스(독립 화분) · 행잉 건조대 · 농기구/점토 선반
+                  </text>
+                  <text x="476" y="236" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#2b6e68">
+                    쉼터와 5~8m 최단 직선 동선 배치
+                  </text>
+                </g>
+
+                {/* Zone 4: Allelopathy / Invasive Isolated Bed (Mugwort & Mint) */}
+                <g
+                  className="zone-clickable"
+                  onClick={() => setSelectedZoneId('mugwort_zone')}
+                >
+                  <rect
+                    x="36"
+                    y="276"
+                    width="195"
+                    height="136"
+                    rx="10"
+                    fill={selectedZoneId === 'mugwort_zone' ? '#e7d8cb' : '#f0e5dc'}
+                    stroke="#8c5a3c"
+                    strokeWidth={selectedZoneId === 'mugwort_zone' ? 3 : 1.5}
+                  />
+                  <text x="133" y="306" textAnchor="middle" fontWeight="700" fontSize="12.5" fill="#6b3f24">
+                    🚧 타감·번식 격리 베드
+                  </text>
+                  <text x="133" y="326" textAnchor="middle" fontSize="11" fill="#7c5238">
+                    쑥(강한 타감) · 박하(뿌리 번식)
+                  </text>
+                  <text x="133" y="348" textAnchor="middle" fontSize="10" fill="#6e5342">
+                    깊이 30cm+ 방근판 격리
+                  </text>
+                  <text x="133" y="366" textAnchor="middle" fontSize="10" fill="#6e5342">
+                    중부 노지 월동 최강자
+                  </text>
+                  <text x="133" y="388" textAnchor="middle" fontSize="9.5" fill="#8c5a3c">
+                    안료(올리브그린)·섬유질 공급
+                  </text>
+                </g>
+
+                {/* Zone 5: South-facing Open Field Herb & Dye Flowers */}
+                <g
+                  className="zone-clickable"
+                  onClick={() => setSelectedZoneId('flower_dye_zone')}
+                >
+                  <rect
+                    x="252"
+                    y="276"
+                    width="255"
+                    height="136"
+                    rx="10"
+                    fill={selectedZoneId === 'flower_dye_zone' ? '#f9e7b8' : '#fcf1d4'}
+                    stroke="#b8822a"
+                    strokeWidth={selectedZoneId === 'flower_dye_zone' ? 3 : 1.5}
+                  />
+                  <text x="379" y="306" textAnchor="middle" fontWeight="700" fontSize="13" fill="#7c510f">
+                    🌼 남향 노지 허브 &amp; 천연 안료 꽃밭
+                  </text>
+                  <text x="379" y="328" textAnchor="middle" fontSize="11" fill="#8c621d">
+                    배초향(방아) · 국화 · 메리골드 · 맨드라미
+                  </text>
+                  <text x="379" y="350" textAnchor="middle" fontSize="10" fill="#755a2c">
+                    동반식물 혼식 · 일조 최상 남향 중앙
+                  </text>
+                  <text x="379" y="370" textAnchor="middle" fontSize="10" fill="#755a2c">
+                    진홍(맨드라미) · 황금(메리골드) · 연황(국화)
+                  </text>
+                  <text x="379" y="392" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#9c6b17">
+                    ☀️ 남향 최대 채광 구역
+                  </text>
+                </g>
+
+                {/* Zone 6: Compost & Rainwater Loop */}
+                <g
+                  className="zone-clickable"
+                  onClick={() => setSelectedZoneId('compost_loop')}
+                >
+                  <rect
+                    x="526"
+                    y="276"
+                    width="120"
+                    height="136"
+                    rx="10"
+                    fill={selectedZoneId === 'compost_loop' ? '#d1e3d5' : '#e3efe6'}
+                    stroke="#263d30"
+                    strokeWidth={selectedZoneId === 'compost_loop' ? 3 : 1.5}
+                  />
+                  <text x="586" y="308" textAnchor="middle" fontWeight="700" fontSize="12" fill="#1f382a">
+                    ♻️ 100% 생분해
+                  </text>
+                  <text x="586" y="326" textAnchor="middle" fontWeight="700" fontSize="12" fill="#1f382a">
+                    퇴비 순환존
+                  </text>
+                  <text x="586" y="352" textAnchor="middle" fontSize="10" fill="#415c4c">
+                    3칸 퇴비함
+                  </text>
+                  <text x="586" y="370" textAnchor="middle" fontSize="10" fill="#415c4c">
+                    빗물 집수통
+                  </text>
+                  <text x="586" y="392" textAnchor="middle" fontSize="9.5" fill="#263d30">
+                    자연 환원 루프
+                  </text>
+                </g>
+
+                {/* Workflow Arrows Overlay */}
+                {showFlow && (
+                  <g>
+                    {/* Field -> Greenhouse */}
+                    <path
+                      d="M 380 274 L 420 256"
+                      stroke="#a85d3c"
+                      strokeWidth="2.5"
+                      strokeDasharray="5 3"
+                      fill="none"
+                      markerEnd="url(#arrowFlow)"
+                    />
+                    {/* Greenhouse -> Shelter (main workflow!) */}
+                    <path
+                      d="M 304 186 L 260 186"
+                      stroke="#a85d3c"
+                      strokeWidth="3.2"
+                      fill="none"
+                      markerEnd="url(#arrowFlow)"
+                    />
+                    <rect x="258" y="156" width="46" height="20" rx="4" fill="#a85d3c" />
+                    <text x="281" y="170" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#fff">
+                      핵심동선
+                    </text>
+                    {/* Shelter -> Compost (via bottom path) */}
+                    <path
+                      d="M 146 250 C 146 266, 560 264, 578 274"
+                      stroke="#263d30"
+                      strokeWidth="2"
+                      strokeDasharray="4 4"
+                      fill="none"
+                      markerEnd="url(#arrowFlow)"
+                    />
+                  </g>
+                )}
+              </svg>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 10, fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+            <span>
+              <Wind size={13} style={{ verticalAlign: 'middle', marginRight: 3 }} />
+              북서측 방풍림으로 온실 난방 손실 최소화
+            </span>
+            <span>
+              <Eye size={13} style={{ verticalAlign: 'middle', marginRight: 3 }} />
+              도면의 각 구역을 클릭하면 우측에 상세 설계가 표시됩니다
+            </span>
+          </div>
+        </div>
+
+        {/* Right: Selected Zone Inspector */}
+        <div className="card">
+          <div className="card-title">
+            <Compass size={18} />
+            선택 구역 상세 설계
+          </div>
+
+          <div style={{ marginBottom: 12 }}>
+            <h3 style={{ fontSize: '1.15rem', color: 'var(--moss)', marginBottom: 4 }}>
+              {selectedZone.name}
+            </h3>
+            <span className="badge badge-safe">{selectedZone.areaRatioNote}</span>
+          </div>
+
+          <p style={{ margin: '0 0 14px', fontSize: '0.88rem', color: 'var(--ink)' }}>
+            {selectedZone.summary}
+          </p>
+
+          <div className="kpi-box" style={{ marginBottom: 14 }}>
+            <div className="kpi-label">작업 순환 동선에서의 역할</div>
+            <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--clay)' }}>
+              {selectedZone.workflowStep}
+            </div>
+          </div>
+
+          <div style={{ marginBottom: 14 }}>
+            <strong style={{ fontSize: '0.86rem', color: 'var(--moss)' }}>
+              배치 식물 / 주요 구성 요소
+            </strong>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: '0.85rem' }}>
+              {selectedZone.plantsOrItems.map((item) => (
+                <li key={item} style={{ marginBottom: 4 }}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <strong style={{ fontSize: '0.86rem', color: 'var(--clay)' }}>
+              설계 &amp; 법적·생태 체크포인트
+            </strong>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+              {selectedZone.designRules.map((rule) => (
+                <li key={rule} style={{ marginBottom: 5 }}>{rule}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
